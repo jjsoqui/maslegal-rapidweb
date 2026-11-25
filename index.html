@@ -148,7 +148,8 @@ h2.sans { font-size: 48px; }
 .picker__out small { color: var(--body); font-size: 13px; }
 
 /* ¿Vas a comprar? */
-.check { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr) minmax(0, .8fr); gap: 32px; align-items: center; }
+/* Columnas del ancho de su contenido y el sobrante repartido igual: los huecos se ven parejos */
+.check { display: grid; grid-template-columns: minmax(0, 322px) minmax(0, 370px) minmax(0, 290px); justify-content: space-between; gap: 40px; align-items: center; }
 .check__txt { display: grid; gap: 20px; justify-items: start; }
 .arch { border-radius: 999px 999px 0 0; aspect-ratio: 4 / 5.4; border: 10px solid var(--sand-50); border-bottom-width: 10px; }
 .arch img { object-position: 50% 22%; }
@@ -159,10 +160,11 @@ h2.sans { font-size: 48px; }
 .note ol { margin: 0; padding: 0; list-style: none; display: grid; counter-reset: n; }
 .note li { counter-increment: n; display: grid; grid-template-columns: 28px 1fr; gap: 6px; padding: 11px 0; border-top: 1px solid #EFEFED; font-size: 16px; font-weight: 600; }
 .note li::before { content: counter(n) "."; font-weight: 800; color: var(--sand-ink); }
-.note__sig { display: flex; align-items: center; gap: 12px; padding-top: 6px; }
-.note__sig img { width: 46px; height: 46px; border-radius: 50%; background: var(--green); padding: 8px; }
-.note__sig b { display: block; font-size: 15px; }
-.note__sig small { color: var(--body); font-size: 13px; }
+.portrait { margin: 0; display: grid; gap: 16px; }
+.sig { display: flex; align-items: center; gap: 12px; }
+.sig img { width: 46px; height: 46px; border-radius: 50%; background: var(--green); padding: 8px; flex: none; }
+.sig b { display: block; font-size: 15px; line-height: 1.3; }
+.sig small { color: var(--body); font-size: 13px; }
 
 /* Servicios */
 .svcs { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
@@ -237,7 +239,7 @@ h2.sans { font-size: 48px; }
   .picker__l h2 { font-size: 40px; }
   .picker__out { padding: 18px; }
   .check { grid-template-columns: minmax(0, 1fr); }
-  .arch { max-width: 300px; justify-self: center; width: 100%; }
+  .portrait { max-width: 300px; justify-self: center; width: 100%; }
   .row h3 { font-size: 30px; }
   .about { margin-top: 76px; }
   .about .ph { min-height: 440px; }
@@ -302,10 +304,12 @@ h2.sans { font-size: 48px; }
       <div class="note__in">
         <h3>Lo que debes revisar al adquirir una propiedad:</h3>
         <ol><li>Título de propiedad o escrituras públicas</li><li>Que no tenga adeudos</li><li>Identidad del vendedor</li><li>Posesión física y jurídica</li><li>Avalúo certificado</li></ol>
-        <div class="note__sig"><img src="img/isotipo-blanco.png" alt=""><div><b>Mtra. Andrea Nohemí</b><small>@_maslegal</small></div></div>
       </div>
     </div>
-    <div class="ph arch"><img src="img/andrea-pasillo.jpg" alt="Mtra. Andrea Caballero con traje arena revisando su celular" loading="lazy"></div>
+    <figure class="portrait">
+      <div class="ph arch"><img src="img/andrea-pasillo.jpg" alt="Mtra. Andrea Caballero con traje arena revisando su celular" loading="lazy"></div>
+      <figcaption class="sig"><img src="img/isotipo-blanco.png" alt=""><div><b>Mtra. Andrea Nohemí</b><small>@_maslegal</small></div></figcaption>
+    </figure>
   </div></section>
 
   <section class="sec" id="servicios"><div class="w svcs">
