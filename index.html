@@ -254,6 +254,12 @@ h2.sans { font-size: 48px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* Aparición escalonada */
+.rv{opacity:0;translate:0 26px;transition:opacity .7s ease var(--d,0s),translate .8s cubic-bezier(.2,.8,.2,1) var(--d,0s),scale .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.rv.pop{translate:0 14px;scale:.95}
+.rv.fade{translate:none}
+.rv.si{opacity:1;translate:none;scale:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;scale:none;transition:none}}
 </style>
 </head>
 <body>
@@ -419,6 +425,36 @@ h2.sans { font-size: 48px; }
   const nav = $('.nav'), menu = $('.menu-btn', nav);
   menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open'))));
   $$('.links a', nav).forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }));
+
+  /* Aparición escalonada al cargar y al hacer scroll */
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const RAIZ = 'main, footer';
+    const SEL = 'h1,h2,h3,h4,p,blockquote,.btns,ul,ol,dl,table,figure,picture,img,.im,article,details,fieldset,aside,iframe,form,label';
+    const FUERA = 'header, nav, .wa-dock, .wa-float, .menu, svg, [aria-hidden="true"]';
+    const FOTO = 'img,.im,figure,picture,iframe';
+    const limpiar = (e) => { if (e.target === e.currentTarget && e.propertyName === 'opacity') { e.target.classList.remove('rv', 'si', 'pop', 'fade'); e.target.style.removeProperty('--d'); } };
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target; el.classList.add('si'); io.unobserve(el);
+      setTimeout(() => limpiar({ target: el, currentTarget: el, propertyName: 'opacity' }), 1400);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll(RAIZ).forEach((raiz) => {
+      const cuenta = new Map();
+      raiz.querySelectorAll(SEL).forEach((el) => {
+        if (el.closest(FUERA) || (el.parentElement && el.parentElement.closest('.rv'))) return;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'contents' || cs.display === 'inline') return;
+        const p = el.parentElement, i = cuenta.get(p) || 0; cuenta.set(p, i + 1);
+        el.classList.add('rv');
+        if (cs.position === 'absolute' || cs.position === 'fixed') el.classList.add('fade');
+        else if (el.matches(FOTO)) el.classList.add('pop');
+        el.style.setProperty('--d', Math.min(i * 0.08, 0.4) + 's');
+        el.addEventListener('transitionend', limpiar);
+        io.observe(el);
+      });
+    });
+  })();
 })();
 </script>
 </body>
