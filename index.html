@@ -433,12 +433,13 @@ h2.sans { font-size: 48px; }
     const SEL = 'h1,h2,h3,h4,p,blockquote,.btns,ul,ol,dl,table,figure,picture,img,.im,article,details,fieldset,aside,iframe,form,label';
     const FUERA = 'header, nav, .wa-dock, .wa-float, .menu, svg, [aria-hidden="true"]';
     const FOTO = 'img,.im,figure,picture,iframe';
-    const limpiar = (e) => { if (e.target === e.currentTarget && e.propertyName === 'opacity') { e.target.classList.remove('rv', 'si', 'pop', 'fade'); e.target.style.removeProperty('--d'); } };
+    const limpiar = (e) => { if (e.target === e.currentTarget && e.propertyName === 'opacity' && e.target.classList.contains('si')) { e.target.classList.remove('rv', 'si', 'pop', 'fade'); e.target.style.removeProperty('--d'); } };
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       const el = e.target; el.classList.add('si'); io.unobserve(el);
       setTimeout(() => limpiar({ target: el, currentTarget: el, propertyName: 'opacity' }), 1400);
     }), { rootMargin: '0px 0px -8% 0px' });
+    const marcados = [];
     document.querySelectorAll(RAIZ).forEach((raiz) => {
       const cuenta = new Map();
       raiz.querySelectorAll(SEL).forEach((el) => {
@@ -446,6 +447,7 @@ h2.sans { font-size: 48px; }
         const cs = getComputedStyle(el);
         if (cs.display === 'contents' || cs.display === 'inline') return;
         const p = el.parentElement, i = cuenta.get(p) || 0; cuenta.set(p, i + 1);
+        el.style.transition = 'none'; marcados.push(el);
         el.classList.add('rv');
         if (cs.position === 'absolute' || cs.position === 'fixed') el.classList.add('fade');
         else if (el.matches(FOTO)) el.classList.add('pop');
@@ -454,6 +456,9 @@ h2.sans { font-size: 48px; }
         io.observe(el);
       });
     });
+    /* Se esconden sin transición (si la página ya se pintó, no deben desvanecerse ni limpiarse antes de tiempo) */
+    void document.body.offsetHeight;
+    marcados.forEach((el) => el.style.removeProperty('transition'));
   })();
 })();
 </script>

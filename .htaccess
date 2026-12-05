@@ -1,0 +1,11 @@
+# Caché: el HTML se revalida en cada visita, para que los cambios se vean al instante
+# después de un push. Las imágenes se guardan un mes; si una cambia, sube su versión
+# en la URL (img/og.jpg?v=2).
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(jpe?g|png|webp|svg|mp4|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
