@@ -258,7 +258,9 @@ h2.sans { font-size: 48px; }
 .rv{opacity:0;translate:0 26px;transition:opacity .7s ease var(--d,0s),translate .8s cubic-bezier(.2,.8,.2,1) var(--d,0s),scale .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
 .rv.pop{translate:0 14px;scale:.95}
 .rv.fade{translate:none}
+.rv.mov{opacity:var(--o);translate:0 30px}
 .rv.si{opacity:1;translate:none;scale:none}
+.rv.mov.si{opacity:var(--o)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;scale:none;transition:none}}
 </style>
 </head>
@@ -433,7 +435,7 @@ h2.sans { font-size: 48px; }
     const SEL = 'h1,h2,h3,h4,p,blockquote,.btns,ul,ol,dl,table,figure,picture,img,.im,article,details,fieldset,aside,iframe,form,label';
     const FUERA = 'header, nav, .wa-dock, .wa-float, .menu, svg, [aria-hidden="true"]';
     const FOTO = 'img,.im,figure,picture,iframe';
-    const limpiar = (e) => { if (e.target === e.currentTarget && e.propertyName === 'opacity' && e.target.classList.contains('si')) { e.target.classList.remove('rv', 'si', 'pop', 'fade'); e.target.style.removeProperty('--d'); } };
+    const limpiar = (e) => { if (e.target === e.currentTarget && e.propertyName === 'opacity' && e.target.classList.contains('si')) { e.target.classList.remove('rv', 'si', 'pop', 'fade', 'mov'); e.target.style.removeProperty('--d'); e.target.style.removeProperty('--o'); } };
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       const el = e.target; el.classList.add('si'); io.unobserve(el);
@@ -446,10 +448,13 @@ h2.sans { font-size: 48px; }
         if (el.closest(FUERA) || (el.parentElement && el.parentElement.closest('.rv'))) return;
         const cs = getComputedStyle(el);
         if (cs.display === 'contents' || cs.display === 'inline') return;
+        const op = +cs.opacity; /* se lee antes de marcar: getComputedStyle es en vivo */
         const p = el.parentElement, i = cuenta.get(p) || 0; cuenta.set(p, i + 1);
         el.style.transition = 'none'; marcados.push(el);
         el.classList.add('rv');
-        if (cs.position === 'absolute' || cs.position === 'fixed') el.classList.add('fade');
+        /* Con opacidad propia (marcas de agua): conserva su opacidad y solo se desliza */
+        if (op < 1) { el.style.setProperty('--o', op); el.classList.add('mov'); }
+        else if (cs.position === 'absolute' || cs.position === 'fixed') el.classList.add('fade');
         else if (el.matches(FOTO)) el.classList.add('pop');
         el.style.setProperty('--d', Math.min(i * 0.08, 0.4) + 's');
         el.addEventListener('transitionend', limpiar);
