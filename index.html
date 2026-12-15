@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
 <title>MasLegal · Consultoría Jurídica e Inmobiliaria en Tijuana</title>
 <meta name="description" content="Despacho jurídico en Tijuana especialista en derecho civil, inmobiliario, registral y notarial. Regularización de predios, compra y venta de inmuebles y trámites ante el Registro Público, Catastro y notarías.">
 <link rel="canonical" href="https://maslegal.rapidweb.mx/">
@@ -23,24 +22,66 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LegalService",
-  "name": "MasLegal Consultoría Jurídica e Inmobiliaria",
-  "url": "https://maslegal.rapidweb.mx/",
-  "image": "https://maslegal.rapidweb.mx/img/og.jpg",
-  "logo": "https://maslegal.rapidweb.mx/img/favicon.png",
-  "telephone": "+52 664 818 9474",
-  "email": "andrea@maslegal.com.mx",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Av. Ensenada 2237, segundo piso, Col. Madero (Cacho)",
-    "addressLocality": "Tijuana",
-    "addressRegion": "B.C.",
-    "postalCode": "22040",
-    "addressCountry": "MX"
-  },
-  "founder": { "@type": "Person", "name": "Andrea Nohemí Caballero Gómez", "jobTitle": "Titular" },
-  "areaServed": "Tijuana, Baja California",
-  "sameAs": ["https://www.instagram.com/_maslegal/", "https://www.facebook.com/maslegall"]
+  "@graph": [
+    {
+      "@type": "LegalService",
+      "@id": "https://maslegal.rapidweb.mx/#despacho",
+      "name": "MasLegal Consultoría Jurídica e Inmobiliaria",
+      "alternateName": ["MasLegal", "+Legal", "Más Legal"],
+      "slogan": "Más opciones, más soluciones, más legal.",
+      "description": "Despacho jurídico en Tijuana especialista en derecho civil, inmobiliario, registral y notarial. Regularización de predios, compra y venta de inmuebles, contratos y trámites ante el Registro Público de la Propiedad, Catastro y notarías.",
+      "url": "https://maslegal.rapidweb.mx/",
+      "image": "https://maslegal.rapidweb.mx/img/og.jpg",
+      "logo": "https://maslegal.rapidweb.mx/img/favicon.png",
+      "telephone": "+52 664 818 9474",
+      "email": "andrea@maslegal.com.mx",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Ensenada 2237, segundo piso, Col. Madero (Cacho)",
+        "addressLocality": "Tijuana",
+        "addressRegion": "B.C.",
+        "postalCode": "22040",
+        "addressCountry": "MX"
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Av.%20Ensenada%202237%2C%20Col.%20Madero%20(Cacho)%2C%2022040%20Tijuana%2C%20B.C.",
+      "areaServed": { "@type": "City", "name": "Tijuana, Baja California" },
+      "contactPoint": [
+        { "@type": "ContactPoint", "contactType": "customer service", "telephone": "+52 664 818 9474", "availableLanguage": "es", "description": "WhatsApp del despacho" },
+        { "@type": "ContactPoint", "contactType": "customer service", "telephone": "+52 664 314 8955", "availableLanguage": "es", "description": "Teléfono y WhatsApp" }
+      ],
+      "knowsAbout": ["Derecho inmobiliario", "Derecho civil", "Derecho registral", "Derecho notarial", "Regularización de predios", "Escrituración", "Compraventa de inmuebles", "Registro Público de la Propiedad", "Catastro"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Regularización de predios", "description": "Si tu casa o terreno no tiene escrituras, está a nombre de alguien más o tiene datos que no coinciden, lo ponemos en regla: análisis jurídico y registral, trámites ante Catastro, Registro Público y notarías, y seguimiento hasta obtener las escrituras." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Compra y venta de inmuebles", "description": "Revisamos que el inmueble y el vendedor estén en orden antes de firmar (título, adeudos, identidad, posesión y avalúo) y llevamos la operación hasta la escritura e inscripción." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Contratos", "description": "Revisión de contratos antes de firmar, para que no haya sorpresas después." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Trámites de gobierno", "description": "Inscripciones, certificados y seguimiento ante el Registro Público de la Propiedad, Catastro y notarías." } }
+        ]
+      },
+      "founder": { "@id": "https://maslegal.rapidweb.mx/#andrea" },
+      "sameAs": ["https://www.instagram.com/_maslegal/", "https://www.facebook.com/maslegall"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://maslegal.rapidweb.mx/#andrea",
+      "name": "Andrea Nohemí Caballero Gómez",
+      "honorificPrefix": "Mtra.",
+      "jobTitle": "Titular de MasLegal",
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universidad Autónoma de Baja California (UABC)" },
+      "description": "Licenciada en Derecho por la UABC, con posgrado en Derecho Civil y especialidad en Valuación de Bienes Inmuebles. Fue analista registral en el Registro Público durante cuatro años, trabajó cerca de siete años en función notarial y es docente de Derecho Notarial y Registral.",
+      "worksFor": { "@id": "https://maslegal.rapidweb.mx/#despacho" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://maslegal.rapidweb.mx/#sitio",
+      "url": "https://maslegal.rapidweb.mx/",
+      "name": "MasLegal",
+      "inLanguage": "es-MX",
+      "publisher": { "@id": "https://maslegal.rapidweb.mx/#despacho" }
+    }
+  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -355,7 +396,6 @@ h2.sans { font-size: 48px; }
         <li><small>Teléfono y WhatsApp</small><a href="tel:+526643148955">(664) 314 8955</a></li>
         <li><small>Correo</small><a href="mailto:andrea@maslegal.com.mx">andrea@maslegal.com.mx</a></li>
         <li><small>Oficina</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Ensenada%202237%2C%20Col.%20Madero%20(Cacho)%2C%2022040%20Tijuana%2C%20B.C." target="_blank" rel="noopener">Av. Ensenada 2237, segundo piso, Col. Madero (Cacho), Tijuana, B.C. 22040</a></li>
-        <li><small>Horario</small><span class="pend">Pendiente: horario de atención</span></li>
         <li><small>Redes</small><a href="https://www.instagram.com/_maslegal/" target="_blank" rel="noopener">Instagram @_maslegal</a></li>
         <li><a href="https://www.facebook.com/maslegall" target="_blank" rel="noopener">Facebook</a></li>
       </ul></div>

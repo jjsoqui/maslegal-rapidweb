@@ -9,3 +9,6 @@
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>
+
+# llms.txt y robots.txt con acentos legibles
+AddCharset UTF-8 .txt .xml
