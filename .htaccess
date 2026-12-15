@@ -11,4 +11,10 @@
 </IfModule>
 
 # llms.txt y robots.txt con acentos legibles
+AddDefaultCharset UTF-8
 AddCharset UTF-8 .txt .xml
+<IfModule mod_headers.c>
+  <FilesMatch "\.txt$">
+    Header set Content-Type "text/plain; charset=utf-8"
+  </FilesMatch>
+</IfModule>
